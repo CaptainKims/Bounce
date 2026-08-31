@@ -1,4 +1,4 @@
-import type { BakedMotionField } from "../../bake/bake-manifest";
+import type { BakeManifestV1, BakedMotionField } from "../../bake/bake-manifest";
 import { BAKED_MOTION_FIELDS } from "../../bake/bake-manifest";
 import type { PhysicsDocumentV1 } from "../../physics/model/physics-document";
 import { findBodyByNodeId } from "../../physics/model/body-factory";
@@ -88,6 +88,50 @@ export function removePhysicsTracksForDynamicBodiesOnly(
   }
 
   return removedCount;
+}
+
+/** Removes plugin-owned tracks (manifest + prefixed ids) without double-counting. */
+export function removeOwnedPluginMotionTracksForReset(
+  frame: FrameNode,
+  manifest: BakeManifestV1 | null,
+): number {
+  const removedKeys = new Set<string>();
+  const childById = new Map(frame.children.map((child) => [child.id, child]));
+
+  if (manifest) {
+    for (const [figmaNodeId, fields] of Object.entries(manifest.tracks)) {
+      const node = childById.get(figmaNodeId);
+      if (!node || !isMotionCapableNode(node)) {
+        continue;
+      }
+
+      for (const field of fields) {
+        if (removeTrackField(node, field)) {
+          removedKeys.add(`${figmaNodeId}:${field}`);
+        }
+      }
+    }
+  }
+
+  for (const child of frame.children) {
+    if (!isMotionCapableNode(child)) {
+      continue;
+    }
+
+    for (const field of BAKED_MOTION_FIELDS) {
+      const key = `${child.id}:${field}`;
+      if (removedKeys.has(key)) {
+        continue;
+      }
+
+      const track = child.manualKeyframeTracks[field];
+      if (isOwnedTrack(track) && removeTrackField(child, field)) {
+        removedKeys.add(key);
+      }
+    }
+  }
+
+  return removedKeys.size;
 }
 
 /** Removes plugin-owned tracks (prefixed ids). */

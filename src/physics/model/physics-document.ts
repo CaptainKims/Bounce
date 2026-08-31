@@ -26,7 +26,9 @@ export interface PhysicsBodyV1 {
   id: string;
   figmaNodeId: string;
   role: BodyRoleV1;
-  shape: "rectangle" | "circle";
+  shape: "rectangle" | "circle" | "polygon";
+  /** Original Figma node type — used to pick a shape adapter at runtime. */
+  figmaType?: string;
   mass: number;
   friction: number;
   restitution: number;

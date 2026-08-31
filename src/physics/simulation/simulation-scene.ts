@@ -1,4 +1,5 @@
 import type { WorldDefinition } from "./body-definition";
+import type { ConvexFixture } from "../geometry/convex-fixture";
 
 export type SceneBodyRole = "static" | "dynamic" | "kinematic";
 
@@ -15,13 +16,14 @@ export interface SceneBody {
   bodyId: string;
   figmaNodeId: string;
   role: SceneBodyRole;
-  shape: "rectangle" | "circle";
+  shape: "rectangle" | "circle" | "polygon";
   centerX: number;
   centerY: number;
   width: number;
   height: number;
   rotationDegrees: number;
   corners?: { x: number; y: number }[];
+  fixtures?: ConvexFixture[];
   mass: number;
   friction: number;
   restitution: number;

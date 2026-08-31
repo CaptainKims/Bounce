@@ -10,6 +10,15 @@ export function figmaTypeToShape(figmaType: string): PhysicsShape | null {
   if (figmaType === "ELLIPSE") {
     return "circle";
   }
+  if (figmaType === "POLYGON" || figmaType === "STAR") {
+    return "polygon";
+  }
+  if (figmaType === "VECTOR" || figmaType === "BOOLEAN_OPERATION") {
+    return "polygon";
+  }
+  if (figmaType === "LINE") {
+    return "polygon";
+  }
   return null;
 }
 
@@ -32,6 +41,7 @@ export function createPhysicsBody(
     figmaNodeId,
     role,
     shape,
+    figmaType,
     ...defaultBodyProperties(role),
   };
 }

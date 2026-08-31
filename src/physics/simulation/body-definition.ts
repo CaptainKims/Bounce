@@ -1,4 +1,5 @@
 import type { PhysicsBodyV1 } from "../model/physics-document";
+import type { ConvexFixture } from "../geometry/convex-fixture";
 
 /** Domain body definition used to construct the physics engine world. */
 export interface BodyDefinition {
@@ -12,6 +13,8 @@ export interface BodyDefinition {
   height: number;
   rotationDegrees: number;
   corners?: { x: number; y: number }[];
+  /** Convex collider pieces for polygon bodies (body-local space). */
+  fixtures?: ConvexFixture[];
   mass: number;
   friction: number;
   restitution: number;

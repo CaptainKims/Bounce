@@ -74,20 +74,36 @@ function parseBody(value: unknown): PhysicsBodyV1 | null {
   }
 
   const { id, figmaNodeId, role, shape, mass, friction, restitution } = value;
+  const figmaType =
+    value.figmaType === undefined
+      ? undefined
+      : typeof value.figmaType === "string"
+        ? value.figmaType
+        : null;
 
   if (
     typeof id !== "string" ||
     typeof figmaNodeId !== "string" ||
     (role !== "dynamic" && role !== "static" && role !== "kinematic") ||
-    (shape !== "rectangle" && shape !== "circle") ||
+    (shape !== "rectangle" && shape !== "circle" && shape !== "polygon") ||
     !isFiniteNumber(mass) ||
     !isFiniteNumber(friction) ||
-    !isFiniteNumber(restitution)
+    !isFiniteNumber(restitution) ||
+    figmaType === null
   ) {
     return null;
   }
 
-  return { id, figmaNodeId, role, shape, mass, friction, restitution };
+  return {
+    id,
+    figmaNodeId,
+    role,
+    shape,
+    ...(figmaType !== undefined ? { figmaType } : {}),
+    mass,
+    friction,
+    restitution,
+  };
 }
 
 export function parsePhysicsDocument(raw: string): PhysicsDocumentParseResult {

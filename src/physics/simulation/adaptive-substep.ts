@@ -18,7 +18,7 @@ export interface ColliderSubstepHints {
 export function colliderSubstepHintsFromBodies(
   bodies: readonly {
     role: "static" | "dynamic";
-    shape: "rectangle" | "circle";
+    shape: "rectangle" | "circle" | "polygon";
     width: number;
     height: number;
   }[],

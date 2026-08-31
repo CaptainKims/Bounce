@@ -34,7 +34,7 @@ export interface BodySimulationSamples {
   bodyId: string;
   figmaNodeId: string;
   role: "static" | "dynamic" | "kinematic";
-  shape: "rectangle" | "circle";
+  shape: "rectangle" | "circle" | "polygon";
   width: number;
   height: number;
   initialTransform: TransformSample;

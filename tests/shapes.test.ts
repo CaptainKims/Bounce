@@ -5,9 +5,14 @@ import {
 } from "../src/shared/shapes";
 
 describe("isSupportedShapeType", () => {
-  it("supports rectangles and ellipses", () => {
+  it("supports rectangles, ellipses, polygons, stars, vectors, and booleans", () => {
     expect(isSupportedShapeType("RECTANGLE")).toBe(true);
     expect(isSupportedShapeType("ELLIPSE")).toBe(true);
+    expect(isSupportedShapeType("POLYGON")).toBe(true);
+    expect(isSupportedShapeType("STAR")).toBe(true);
+    expect(isSupportedShapeType("VECTOR")).toBe(true);
+    expect(isSupportedShapeType("BOOLEAN_OPERATION")).toBe(true);
+    expect(isSupportedShapeType("LINE")).toBe(true);
   });
 
   it("does not support other node types", () => {
@@ -21,6 +26,5 @@ describe("getUnsupportedShapeReason", () => {
   it("returns helpful messages for common types", () => {
     expect(getUnsupportedShapeReason("GROUP")).toContain("Ungroup");
     expect(getUnsupportedShapeReason("TEXT")).toContain("Text");
-    expect(getUnsupportedShapeReason("VECTOR")).toContain("Vector");
   });
 });

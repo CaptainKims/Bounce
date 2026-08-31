@@ -1,3 +1,5 @@
+import type { ConvexFixture } from "../geometry/convex-fixture";
+
 /**
  * Coordinate conventions (frame-local space, Y increases downward):
  *
@@ -37,4 +39,6 @@ export interface FigmaNodeGeometry {
   rotationDegrees: number;
   /** World-space corners from relativeTransform, matching the Figma outline. */
   corners: Vector2[];
+  /** Compound convex collider pieces for polygon bodies. */
+  fixtures?: ConvexFixture[];
 }

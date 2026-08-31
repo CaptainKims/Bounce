@@ -16,6 +16,7 @@ export function sceneBodyToDefinition(body: SceneBody): BodyDefinition {
     height: body.height,
     rotationDegrees: body.rotationDegrees,
     corners: isKinematic ? undefined : body.corners,
+    fixtures: body.fixtures,
     mass: body.mass,
     friction: body.friction,
     restitution: body.restitution,

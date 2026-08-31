@@ -91,7 +91,7 @@ export function WorldSettingsPanel({ world, disabled }: WorldSettingsPanelProps)
           <NumberField
             label="Wall thickness (px)"
             value={currentDraft.wallThickness}
-            defaultValue={DEFAULT_WORLD.wallThickness}
+            defaultValue={DEFAULT_WORLD.wallThickness ?? 24}
             disabled={disabled}
             onChange={(value) => updateField("wallThickness", value)}
           />
