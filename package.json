@@ -1,0 +1,34 @@
+{
+  "name": "figma-physics",
+  "version": "0.1.0",
+  "private": true,
+  "description": "2D rigid-body physics authoring tool for Figma Motion",
+  "scripts": {
+    "build:main": "node scripts/build-main.mjs",
+    "build:ui": "vite build",
+    "build": "npm run build:ui && npm run build:main",
+    "watch:main": "node scripts/build-main.mjs",
+    "watch:ui": "vite build --watch",
+    "watch": "npm run build && concurrently \"npm run watch:main\" \"npm run watch:ui\"",
+    "typecheck": "tsc --noEmit -p tsconfig.main.json && tsc --noEmit -p tsconfig.ui.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "planck": "^1.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.135.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "esbuild": "^0.25.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-singlefile": "^2.2.0",
+    "vitest": "^3.1.4"
+  }
+}

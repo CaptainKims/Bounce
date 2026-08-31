@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2017"],
+    "types": ["@figma/plugin-typings"],
+    "noEmit": true,
+    "jsx": "react-jsx"
+  },
+  "include": ["src/main/**/*", "src/shared/**/*", "src/physics/**/*", "src/bake/**/*"]
+}
