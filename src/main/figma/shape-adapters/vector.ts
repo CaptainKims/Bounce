@@ -12,6 +12,17 @@ export interface PolygonColliderResult {
   fixtures: ConvexFixture[];
 }
 
+function nodeLocalPiecesFromVectorLike(node: VectorNode): ConvexFixture[] {
+  try {
+    return convexFixturesFromVectorPaths(node.vectorPaths);
+  } catch (fillError) {
+    if (node.strokeGeometry.length > 0) {
+      return convexFixturesFromVectorPaths(node.strokeGeometry);
+    }
+    throw fillError;
+  }
+}
+
 function assertFixtureLimits(fixtures: readonly ConvexFixture[], label: string): void {
   if (fixtures.length === 0) {
     throw new Error(`${label} produced no convex fixtures.`);
@@ -39,7 +50,7 @@ function readVectorLikeNodeFixtures(
   transform: Transform,
   label: string,
 ): PolygonColliderResult {
-  const nodeLocalPieces = convexFixturesFromVectorPaths(node.vectorPaths);
+  const nodeLocalPieces = nodeLocalPiecesFromVectorLike(node);
   const built = bodyFixturesFromNodeLocalPieces(transform, nodeLocalPieces);
   assertFixtureLimits(built.fixtures, label);
   return built;

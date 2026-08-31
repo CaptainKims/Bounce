@@ -75,7 +75,7 @@ describe("vector path fixtures", () => {
     expect(fixtures[0]!.localVertices.length).toBeGreaterThanOrEqual(3);
   });
 
-  it("skips open stroke-only paths", () => {
+  it("skips open stroke-only paths without stroke geometry fallback in vectorPaths", () => {
     expect(() =>
       convexFixturesFromVectorPaths([
         {
@@ -84,5 +84,15 @@ describe("vector path fixtures", () => {
         },
       ]),
     ).toThrow(/no filled closed outline/i);
+  });
+
+  it("accepts stroke outlines when provided as filled stroke geometry", () => {
+    const fixtures = convexFixturesFromVectorPaths([
+      {
+        windingRule: "NONZERO",
+        data: "M 0 0 L 40 0 L 40 8 L 0 8 Z",
+      },
+    ]);
+    expect(fixtures.length).toBeGreaterThan(0);
   });
 });

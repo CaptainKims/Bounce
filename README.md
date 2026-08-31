@@ -40,6 +40,28 @@ Figma + Motion tracks → figma-scene-adapter → SimulationScene → Planck (Bo
 - **Frame bounds as walls** — adds synthetic static colliders along the scene frame edges
 - Gravity, duration, FPS — simulation timing
 
+## Supported shape types
+
+Physics bodies can be assigned from these Figma node types:
+
+| Figma type | Collider model |
+|------------|----------------|
+| `RECTANGLE` | Box or corner polygon (dynamic rotated rects) |
+| `ELLIPSE` | Circle |
+| `POLYGON` | Single convex polygon |
+| `STAR` | Compound convex spike quads |
+| `VECTOR` | Filled `vectorPaths`, or `strokeGeometry` for open strokes |
+| `BOOLEAN_OPERATION` | Flattened outline → compound convex fixtures |
+| `LINE` | `strokeGeometry` or stroke-width segment quad |
+
+### Vector collider limits
+
+- **12 vertices** per convex fixture (Planck/Box2D limit)
+- **8 fixtures** maximum per body
+- Concave outlines are **triangulated** into compound fixtures; very complex paths are simplified or fall back to a convex hull
+
+Polygon bodies use an **area-weighted centroid** as the body anchor (not the bounding-box center). Rectangles and ellipses keep their existing center semantics.
+
 ## Current status
 
 - Box2D (Planck) default engine with universal collision policy
@@ -47,7 +69,9 @@ Figma + Motion tracks → figma-scene-adapter → SimulationScene → Planck (Bo
 - Kinematic (Animated) bodies with Motion keyframe driving
 - Optional frame boundary walls
 - Bake to Figma Motion keyframes (`TRANSLATION_X/Y`, `ROTATION`)
-- Re-simulates from saved physics config on every bake
+- Simulate/Bake from saved physics config on every run
+- Compound polygon colliders for vector-like shapes (POLYGON, STAR, VECTOR, BOOLEAN, LINE)
+- Collider debug overlay draws compound fixture outlines after simulation
 
 ### Known limitation
 

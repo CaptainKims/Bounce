@@ -4,7 +4,11 @@ import { runSimulation } from "../../physics/simulation/simulator";
 import type { SceneBody } from "../../physics/simulation/simulation-scene";
 import type { SimulationSummaryView } from "../../shared/types/simulation-view";
 import { buildSimulationScene } from "../figma/figma-scene-adapter";
-import { clearColliderDebugOverlay } from "../figma/collider-debug-overlay";
+import { colliderDebugEntriesFromDefinitions } from "../figma/collider-debug-builder";
+import {
+  clearColliderDebugOverlay,
+  renderColliderDebugOverlay,
+} from "../figma/collider-debug-overlay";
 
 let cachedResult: SimulationResult | null = null;
 let cachedFrameId: string | null = null;
@@ -93,7 +97,10 @@ export function executeSimulation(
   }
 
   const sceneBodies = built.scene.bodies.filter((body) => !body.synthetic);
-  clearColliderDebugOverlay(frame);
+  renderColliderDebugOverlay(
+    frame,
+    colliderDebugEntriesFromDefinitions(built.definitions),
+  );
 
   const result = runSimulation(built.scene);
 

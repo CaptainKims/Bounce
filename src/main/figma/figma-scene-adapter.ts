@@ -2,6 +2,7 @@ import type { PhysicsDocumentV1 } from "../../physics/model/physics-document";
 import { findBodyByNodeId } from "../../physics/model/body-factory";
 import { buildFrameWallBodies } from "../../physics/simulation/frame-wall-builder";
 import type { SceneBody, SimulationScene } from "../../physics/simulation/simulation-scene";
+import type { BodyDefinition } from "../../physics/simulation/body-definition";
 import { createError, type PluginError } from "../../shared/errors";
 import {
   buildBodyDefinitions,
@@ -11,6 +12,7 @@ import { readKinematicPoseSamplesFromNode } from "../motion/motion-keyframe-read
 
 export interface BuildSimulationSceneResult {
   scene: SimulationScene;
+  definitions: BodyDefinition[];
   error?: PluginError;
 }
 
@@ -31,7 +33,7 @@ export function buildSimulationScene(
 ): BuildSimulationSceneResult {
   const built = buildBodyDefinitions(frame, config);
   if (built.error) {
-    return { scene: emptyScene(config), error: built.error };
+    return { scene: emptyScene(config), definitions: [], error: built.error };
   }
 
   const bodies: SceneBody[] = [];
@@ -54,6 +56,7 @@ export function buildSimulationScene(
       if (!geometry) {
         return {
           scene: emptyScene(config),
+          definitions: [],
           error: createError(
             "UNSUPPORTED_NODE",
             `Could not read geometry for kinematic object "${node.name}".`,
@@ -81,6 +84,7 @@ export function buildSimulationScene(
       if (!kinematicPath) {
         return {
           scene: emptyScene(config),
+          definitions: [],
           error: createError(
             "INVALID_CONFIG",
             `"${node.name}" is Animated but has no Motion keyframes. Add TRANSLATION or ROTATION tracks first.`,
@@ -116,6 +120,7 @@ export function buildSimulationScene(
       },
       bodies,
     },
+    definitions: built.definitions,
   };
 }
 

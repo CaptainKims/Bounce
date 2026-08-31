@@ -6,7 +6,7 @@ import {
   centerFixturesAtOrigin,
   totalFixtureArea,
 } from "../src/physics/geometry/polygon-geometry";
-import { lShapeFixturesUncentered } from "./polygon-geometry.test";
+import { lShapeFixturesUncentered } from "./fixtures/l-shape-fixtures";
 
 function centeredLShapeBody(overrides?: Partial<{
   centerX: number;
