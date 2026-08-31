@@ -72,6 +72,11 @@ Polygon bodies use an **area-weighted centroid** as the body anchor (not the bou
 - Simulate/Bake from saved physics config on every run
 - Compound polygon colliders for vector-like shapes (POLYGON, STAR, VECTOR, BOOLEAN, LINE)
 - Collider debug overlay draws compound fixture outlines after simulation
+- Reset Everything restores layout size/pose and pre-bake timeline duration
+
+### Reset Everything
+
+Clears plugin-baked Motion tracks (manual keyframes preserved), restores the layout snapshot captured before bake (transform + width/height), restores the frame timeline duration, removes debug overlays, wipes all plugin-data keys, and saves an empty physics config.
 
 ### Known limitation
 

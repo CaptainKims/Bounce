@@ -20,8 +20,8 @@ export function ResetPanel({
 
       <p className="bake-hint">
         Removes plugin-baked Motion tracks only (your manual keyframes are kept),
-        restores saved layout positions, clears plugin data, and resets
-        assignments.
+        restores saved layout and timeline duration, clears plugin data and debug
+        overlays, and resets body assignments.
       </p>
 
       <button
@@ -38,7 +38,11 @@ export function ResetPanel({
           Reset complete. Removed {summary.removedTrackCount} Motion track
           {summary.removedTrackCount === 1 ? "" : "s"}
           {summary.restoredNodeCount > 0
-            ? ` and restored ${summary.restoredNodeCount} object layout`
+            ? `, restored ${summary.restoredNodeCount} object layout`
+            : ""}
+          {summary.timelineRestored ? ", restored timeline duration" : ""}
+          {summary.clearedPluginKeys.length > 0
+            ? `, cleared ${summary.clearedPluginKeys.length} plugin data key${summary.clearedPluginKeys.length === 1 ? "" : "s"}`
             : ""}
           . Re-assign bodies to start fresh.
         </div>
