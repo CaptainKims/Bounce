@@ -1,5 +1,5 @@
 export type BodyRole = "dynamic" | "static" | "kinematic";
-export type PhysicsShape = "rectangle" | "circle";
+export type PhysicsShape = "rectangle" | "circle" | "polygon";
 export type BodyAssignment = "none" | BodyRole;
 
 export interface BodyConfigView {

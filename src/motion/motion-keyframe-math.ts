@@ -188,7 +188,7 @@ export interface CenterPoseGeometry {
   rotationDegrees: number;
   width: number;
   height: number;
-  shape: "rectangle" | "circle";
+  shape: "rectangle" | "circle" | "polygon";
 }
 
 /** Derives design-time origin from center when node origin is unavailable. */

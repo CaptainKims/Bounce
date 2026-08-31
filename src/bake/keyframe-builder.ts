@@ -11,7 +11,7 @@ export interface FloatKeyframe {
 export interface BodyMotionTracks {
   bodyId: string;
   figmaNodeId: string;
-  shape: "rectangle" | "circle";
+  shape: "rectangle" | "circle" | "polygon";
   translationX: FloatKeyframe[];
   translationY: FloatKeyframe[];
   rotation: FloatKeyframe[];

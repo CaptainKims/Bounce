@@ -14,6 +14,11 @@ import {
   matterAngleToContinuousFigmaDegrees,
 } from "../coordinates/coordinate-converter";
 import type { BodyDefinition } from "../simulation/body-definition";
+import {
+  MAX_CONVEX_FIXTURE_VERTICES,
+  MAX_FIXTURES_PER_BODY,
+} from "../geometry/convex-fixture";
+import { uniformFixtureDensity } from "../geometry/polygon-geometry";
 import { getMaxStepMs } from "./collision-config";
 import {
   PLANCK_POSITION_ITERATIONS,
@@ -60,7 +65,60 @@ function fixtureDensity(definition: BodyDefinition): number {
     return definition.mass / area;
   }
 
+  if (definition.shape === "polygon" && definition.fixtures?.length) {
+    return uniformFixtureDensity(definition.mass, definition.fixtures);
+  }
+
   return definition.mass / (definition.width * definition.height);
+}
+
+function assertValidPolygonFixtures(definition: BodyDefinition): void {
+  const fixtures = definition.fixtures;
+  if (!fixtures?.length) {
+    throw new Error(
+      `Polygon body "${definition.bodyId}" requires at least one convex fixture.`,
+    );
+  }
+
+  if (fixtures.length > MAX_FIXTURES_PER_BODY) {
+    throw new Error(
+      `Polygon body "${definition.bodyId}" exceeds the ${MAX_FIXTURES_PER_BODY}-fixture limit.`,
+    );
+  }
+
+  for (const [index, fixture] of fixtures.entries()) {
+    if (fixture.localVertices.length < 3) {
+      throw new Error(
+        `Polygon body "${definition.bodyId}" fixture ${index} needs at least 3 vertices.`,
+      );
+    }
+    if (fixture.localVertices.length > MAX_CONVEX_FIXTURE_VERTICES) {
+      throw new Error(
+        `Polygon body "${definition.bodyId}" fixture ${index} exceeds the ${MAX_CONVEX_FIXTURE_VERTICES}-vertex limit.`,
+      );
+    }
+  }
+}
+
+function createCompoundPolygonFixtures(
+  body: Body,
+  definition: BodyDefinition,
+  material: { friction: number; restitution: number },
+  isNonDynamic: boolean,
+): void {
+  assertValidPolygonFixtures(definition);
+  const density = isNonDynamic ? undefined : fixtureDensity(definition);
+
+  for (const fixture of definition.fixtures!) {
+    const localVertices = fixture.localVertices.map((vertex) =>
+      figmaLocalOffsetToPlanck(vertex),
+    );
+    body.createFixture({
+      shape: Polygon(localVertices),
+      ...material,
+      ...(density !== undefined ? { density } : {}),
+    });
+  }
 }
 
 function rectangleFixtureShape(
@@ -121,6 +179,8 @@ function createPlanckBody(world: World, definition: BodyDefinition): Body {
       ...material,
       ...(isNonDynamic ? {} : { density: fixtureDensity(definition) }),
     });
+  } else if (definition.shape === "polygon") {
+    createCompoundPolygonFixtures(body, definition, material, isNonDynamic);
   } else {
     body.createFixture({
       shape: rectangleFixtureShape(definition, usesCornerPolygon),
