@@ -188,6 +188,25 @@ function resolveDesignTimeTransform(
   );
 }
 
+function effectiveNodeSize(
+  node: SceneNode,
+  figmaType: string | undefined,
+): { width: number; height: number } {
+  if (!("width" in node) || !("height" in node)) {
+    throw new Error("Node does not expose width and height.");
+  }
+
+  if ((figmaType ?? node.type) === "LINE" && node.type === "LINE") {
+    const strokeWeight = typeof node.strokeWeight === "number" ? node.strokeWeight : 1;
+    return {
+      width: node.width,
+      height: Math.max(node.height, strokeWeight),
+    };
+  }
+
+  return { width: node.width, height: node.height };
+}
+
 function readPolygonBodyCollider(
   node: SceneNode,
   frame: FrameNode,
@@ -205,12 +224,14 @@ function readPolygonBodyCollider(
     throw new Error(`Could not read geometry for "${nodeName}".`);
   }
 
+  const nodeSize = effectiveNodeSize(node, bodyConfig.figmaType);
+
   const transform = resolveDesignTimeTransform(
     node,
     frame,
     bodyConfig.shape,
-    node.width,
-    node.height,
+    nodeSize.width,
+    nodeSize.height,
   );
   const collider = readPolygonFixturesFromNode(
     node,

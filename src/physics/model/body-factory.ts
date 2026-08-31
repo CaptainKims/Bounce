@@ -16,6 +16,9 @@ export function figmaTypeToShape(figmaType: string): PhysicsShape | null {
   if (figmaType === "VECTOR" || figmaType === "BOOLEAN_OPERATION") {
     return "polygon";
   }
+  if (figmaType === "LINE") {
+    return "polygon";
+  }
   return null;
 }
 

@@ -53,7 +53,7 @@ export function applyBodyAssignment(
       config,
       error: createError(
         "UNSUPPORTED_NODE",
-        "Only rectangles, ellipses, polygons, stars, vectors, and boolean operations can be assigned as physics bodies.",
+        "Only rectangles, ellipses, polygons, stars, vectors, boolean operations, and lines can be assigned as physics bodies.",
       ),
     };
   }

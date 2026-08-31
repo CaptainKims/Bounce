@@ -12,6 +12,7 @@ describe("isSupportedShapeType", () => {
     expect(isSupportedShapeType("STAR")).toBe(true);
     expect(isSupportedShapeType("VECTOR")).toBe(true);
     expect(isSupportedShapeType("BOOLEAN_OPERATION")).toBe(true);
+    expect(isSupportedShapeType("LINE")).toBe(true);
   });
 
   it("does not support other node types", () => {
@@ -25,6 +26,5 @@ describe("getUnsupportedShapeReason", () => {
   it("returns helpful messages for common types", () => {
     expect(getUnsupportedShapeReason("GROUP")).toContain("Ungroup");
     expect(getUnsupportedShapeReason("TEXT")).toContain("Text");
-    expect(getUnsupportedShapeReason("LINE")).toContain("Line");
   });
 });

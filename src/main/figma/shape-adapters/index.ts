@@ -6,6 +6,7 @@ import {
   readBooleanOperationNodeFixtures,
   readVectorNodeFixtures,
 } from "./vector";
+import { readLineNodeFixtures } from "./line";
 
 export type SupportedFigmaShapeType =
   | "RECTANGLE"
@@ -13,7 +14,8 @@ export type SupportedFigmaShapeType =
   | "POLYGON"
   | "STAR"
   | "VECTOR"
-  | "BOOLEAN_OPERATION";
+  | "BOOLEAN_OPERATION"
+  | "LINE";
 
 export interface PolygonFixtureReadResult {
   center: Vector2;
@@ -76,9 +78,21 @@ export function readPolygonFixturesFromNode(
     };
   }
 
+  if (resolvedType === "LINE" && node.type === "LINE") {
+    const collider = readLineNodeFixtures(node, nodeTransform);
+    return {
+      center: collider.center,
+      fixtures: collider.fixtures,
+      width: collider.width,
+      height: collider.height,
+      rotationDegrees: figmaRotationFromTransform(nodeTransform),
+    };
+  }
+
   return null;
 }
 
+export { readLineNodeFixtures } from "./line";
 export {
   readBooleanOperationNodeFixtures,
   readVectorNodeFixtures,
