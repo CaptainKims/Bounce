@@ -5,9 +5,11 @@ import {
 } from "../src/shared/shapes";
 
 describe("isSupportedShapeType", () => {
-  it("supports rectangles and ellipses", () => {
+  it("supports rectangles, ellipses, polygons, and stars", () => {
     expect(isSupportedShapeType("RECTANGLE")).toBe(true);
     expect(isSupportedShapeType("ELLIPSE")).toBe(true);
+    expect(isSupportedShapeType("POLYGON")).toBe(true);
+    expect(isSupportedShapeType("STAR")).toBe(true);
   });
 
   it("does not support other node types", () => {

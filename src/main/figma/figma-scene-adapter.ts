@@ -1,10 +1,11 @@
 import type { PhysicsDocumentV1 } from "../../physics/model/physics-document";
+import { findBodyByNodeId } from "../../physics/model/body-factory";
 import { buildFrameWallBodies } from "../../physics/simulation/frame-wall-builder";
 import type { SceneBody, SimulationScene } from "../../physics/simulation/simulation-scene";
 import { createError, type PluginError } from "../../shared/errors";
 import {
   buildBodyDefinitions,
-  readDesignTimeNodeGeometry,
+  readDesignTimeBodyGeometry,
 } from "./body-definition-builder";
 import { readKinematicPoseSamplesFromNode } from "../motion/motion-keyframe-reader";
 
@@ -44,7 +45,12 @@ export function buildSimulationScene(
 
     let kinematicPath: SceneBody["kinematicPath"];
     if (definition.role === "kinematic") {
-      const geometry = readDesignTimeNodeGeometry(node, frame, definition.shape);
+      const bodyConfig = findBodyByNodeId(config.bodies, definition.figmaNodeId);
+      if (!bodyConfig) {
+        continue;
+      }
+
+      const geometry = readDesignTimeBodyGeometry(node, frame, bodyConfig);
       if (!geometry) {
         return {
           scene: emptyScene(config),

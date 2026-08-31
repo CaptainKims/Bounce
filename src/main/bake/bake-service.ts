@@ -6,7 +6,8 @@ import type { PhysicsDocumentV1 } from "../../physics/model/physics-document";
 import { runSimulation } from "../../physics/simulation/simulator";
 import { PLUGIN_DATA_KEYS } from "../../shared/constants";
 import { buildSimulationScene } from "../figma/figma-scene-adapter";
-import { readDesignTimeNodeGeometry } from "../figma/body-definition-builder";
+import { readDesignTimeBodyGeometry } from "../figma/body-definition-builder";
+import { findBodyByNodeId } from "../../physics/model/body-factory";
 import { removePhysicsTracksForDynamicBodiesOnly } from "../motion/motion-track-cleanup";
 import { captureAndSaveLayoutSnapshot } from "../persistence/layout-snapshot-store";
 import {
@@ -34,6 +35,7 @@ function simulateFromConfig(
 function rebaseResultToCanvas(
   frame: FrameNode,
   result: SimulationResult,
+  config: PhysicsDocumentV1,
 ): SimulationResult {
   const rebasedBodies = { ...result.bodies };
 
@@ -47,7 +49,12 @@ function rebaseResultToCanvas(
       continue;
     }
 
-    const geometry = readDesignTimeNodeGeometry(node, frame, body.shape);
+    const bodyConfig = findBodyByNodeId(config.bodies, body.figmaNodeId);
+    if (!bodyConfig) {
+      continue;
+    }
+
+    const geometry = readDesignTimeBodyGeometry(node, frame, bodyConfig);
     if (!geometry) {
       continue;
     }
@@ -86,6 +93,7 @@ export function executeBake(
   const result = rebaseResultToCanvas(
     frame,
     simulateFromConfig(frame, config),
+    config,
   );
   const dynamicNodeIds = getDynamicNodeIds(config);
   const bodyTracks = buildMotionTracksForDynamicBodies(

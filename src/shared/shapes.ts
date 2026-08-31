@@ -1,5 +1,10 @@
 /** Node types supported for physics bodies in the MVP. */
-export const SUPPORTED_SHAPE_TYPES = new Set<string>(["RECTANGLE", "ELLIPSE"]);
+export const SUPPORTED_SHAPE_TYPES = new Set<string>([
+  "RECTANGLE",
+  "ELLIPSE",
+  "POLYGON",
+  "STAR",
+]);
 
 export function isSupportedShapeType(type: string): boolean {
   return SUPPORTED_SHAPE_TYPES.has(type);
@@ -18,11 +23,9 @@ export function getUnsupportedShapeReason(type: string): string {
   if (
     type === "VECTOR" ||
     type === "BOOLEAN_OPERATION" ||
-    type === "STAR" ||
-    type === "LINE" ||
-    type === "POLYGON"
+    type === "LINE"
   ) {
-    return "Vector shapes are not supported yet. Use rectangles or ellipses.";
+    return "Vector shapes are not supported yet. Use rectangles, ellipses, polygons, or stars.";
   }
   return `Node type "${type}" is not supported yet.`;
 }
