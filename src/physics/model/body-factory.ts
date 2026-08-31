@@ -13,6 +13,9 @@ export function figmaTypeToShape(figmaType: string): PhysicsShape | null {
   if (figmaType === "POLYGON" || figmaType === "STAR") {
     return "polygon";
   }
+  if (figmaType === "VECTOR" || figmaType === "BOOLEAN_OPERATION") {
+    return "polygon";
+  }
   return null;
 }
 

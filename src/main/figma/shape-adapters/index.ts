@@ -2,12 +2,18 @@ import { figmaRotationFromTransform } from "../../../physics/coordinates/figma-t
 import type { Vector2 } from "../../../physics/coordinates/types";
 import type { ConvexFixture } from "../../../physics/geometry/convex-fixture";
 import { readPolygonNodeFixtures, readStarNodeFixtures } from "./primitives";
+import {
+  readBooleanOperationNodeFixtures,
+  readVectorNodeFixtures,
+} from "./vector";
 
 export type SupportedFigmaShapeType =
   | "RECTANGLE"
   | "ELLIPSE"
   | "POLYGON"
-  | "STAR";
+  | "STAR"
+  | "VECTOR"
+  | "BOOLEAN_OPERATION";
 
 export interface PolygonFixtureReadResult {
   center: Vector2;
@@ -50,7 +56,31 @@ export function readPolygonFixturesFromNode(
     };
   }
 
+  if (resolvedType === "VECTOR" && node.type === "VECTOR") {
+    const collider = readVectorNodeFixtures(node, nodeTransform);
+    return {
+      ...collider,
+      width: node.width,
+      height: node.height,
+      rotationDegrees: figmaRotationFromTransform(nodeTransform),
+    };
+  }
+
+  if (resolvedType === "BOOLEAN_OPERATION" && node.type === "BOOLEAN_OPERATION") {
+    const collider = readBooleanOperationNodeFixtures(node, nodeTransform);
+    return {
+      ...collider,
+      width: node.width,
+      height: node.height,
+      rotationDegrees: figmaRotationFromTransform(nodeTransform),
+    };
+  }
+
   return null;
 }
 
+export {
+  readBooleanOperationNodeFixtures,
+  readVectorNodeFixtures,
+} from "./vector";
 export { readPolygonNodeFixtures, readStarNodeFixtures } from "./primitives";

@@ -4,6 +4,8 @@ export const SUPPORTED_SHAPE_TYPES = new Set<string>([
   "ELLIPSE",
   "POLYGON",
   "STAR",
+  "VECTOR",
+  "BOOLEAN_OPERATION",
 ]);
 
 export function isSupportedShapeType(type: string): boolean {
@@ -20,12 +22,8 @@ export function getUnsupportedShapeReason(type: string): string {
   if (type === "TEXT") {
     return "Text nodes are not supported yet.";
   }
-  if (
-    type === "VECTOR" ||
-    type === "BOOLEAN_OPERATION" ||
-    type === "LINE"
-  ) {
-    return "Vector shapes are not supported yet. Use rectangles, ellipses, polygons, or stars.";
+  if (type === "LINE") {
+    return "Line shapes are not supported yet. Use rectangles, ellipses, polygons, stars, or vectors.";
   }
   return `Node type "${type}" is not supported yet.`;
 }
